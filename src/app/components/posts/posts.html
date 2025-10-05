@@ -1,0 +1,40 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-100 to-teal-100 py-10">
+  <div class="max-w-2xl mx-auto">
+    <h1 class="text-4xl font-bold mb-6 text-center text-blue-800">JsonPlaceholder Posts</h1>
+    @if (loading) {
+
+    <div class="flex justify-center my-12">
+      <span
+        class="animate-spin w-12 h-12 border-4 border-blue-400 border-t-transparent rounded-full block"
+      ></span>
+    </div>
+    } @if (error){
+
+    <div class="text-red-400 text-center mb-6">{{ error }}</div>
+    } @if (!loading && posts.length == 0) {
+
+    <div class="text-gray-500 text-center my-6">No posts found.</div>
+    } @if (posts.length) {
+
+    <div class="space-y-4">
+      @for(post of posts; track post.id) {
+
+        <div
+          class="bg-white rounded-lg shadow-lg p-6 hover:ring-2 hover:ring-blue-200 transition cursor-pointer"
+        >
+          <div class="flex items-center mb-2">
+            <div
+              class="w-8 h-8 bg-teal-200 rounded-full flex items-center justify-center text-xl font-bold text-teal-800 mr-3"
+            >
+              {{ post.id }}
+            </div>
+            <h2 class="text-xl font-semibold text-blue-900">{{ post.title }}</h2>
+          </div>
+          <p class="text-gray-700 mb-2">{{ post.body }}</p>
+          <span class="text-xs text-gray-400">User: {{ post.userId }}</span>
+        </div>
+      }
+    </div>
+    }
+  </div>
+</div>
